@@ -84,3 +84,101 @@ function tick() {
 tick();
 setInterval(tick, 10000);
 render();
+
+const nbToggle = document.getElementById("nbToggle");
+const nbBox = document.getElementById("nbBox");
+const nbText = document.getElementById("nbText");
+const nbStatus = document.getElementById("nbStatus");
+if (nbToggle && nbBox && nbText) {
+  nbText.value = localStorage.getItem("grapeful_notebook") || "";
+  nbToggle.addEventListener("click", () => nbBox.classList.toggle("open"));
+  nbText.addEventListener("input", () => {
+    localStorage.setItem("grapeful_notebook", nbText.value);
+    nbStatus.textContent = "Saved";
+  });
+  document.getElementById("nbCopy").addEventListener("click", () => {
+    navigator.clipboard.writeText(nbText.value);
+    nbStatus.textContent = "Copied!";
+    setTimeout(() => nbStatus.textContent = "Saved", 1500);
+  });
+  document.getElementById("nbClear").addEventListener("click", () => {
+    if (confirm("Clear all notes in The Grapeful Notebook?")) {
+      nbText.value = "";
+      localStorage.setItem("grapeful_notebook", "");
+      nbStatus.textContent = "Cleared";
+    }
+  });
+}
+
+const accToggle = document.getElementById("accToggle");
+const accBox = document.getElementById("accBox");
+const accLabel = document.getElementById("accLabel");
+const accTitle = document.getElementById("accTitle");
+const accNameInput = document.getElementById("accNameInput");
+const accSaveBtn = document.getElementById("accSaveBtn");
+const accSignOutBtn = document.getElementById("accSignOutBtn");
+
+function refreshAccount() {
+  const user = localStorage.getItem("grapeful_user") || "";
+  const sub = document.querySelector(".sub");
+  if (user) {
+    accLabel.textContent = user;
+    accTitle.textContent = "Welcome back, " + user;
+    accNameInput.value = user;
+    accSignOutBtn.style.display = "inline-block";
+    if (sub) sub.textContent = "Grapeful Technologies • Welcome back, " + user;
+  } else {
+    accLabel.textContent = "Grapeful Account (Optional)";
+    accTitle.textContent = "Optional Grapeful Account";
+    accNameInput.value = "";
+    accSignOutBtn.style.display = "none";
+    if (sub) sub.textContent = "Grapeful Technologies • Fast, Private & Yours";
+  }
+}
+
+if (accToggle && accBox) {
+  accToggle.addEventListener("click", () => accBox.classList.toggle("open"));
+  accSaveBtn.addEventListener("click", () => {
+    const val = accNameInput.value.trim();
+    if (!val) return;
+    localStorage.setItem("grapeful_user", val);
+    refreshAccount();
+    accBox.classList.remove("open");
+  });
+  accSignOutBtn.addEventListener("click", () => {
+    localStorage.removeItem("grapeful_user");
+    refreshAccount();
+  });
+  document.getElementById("accExportBtn").addEventListener("click", () => {
+    const data = {
+      user: localStorage.getItem("grapeful_user") || "",
+      engine: localStorage.getItem("berry_engine") || "ddg",
+      tiles: JSON.parse(localStorage.getItem("berry_tiles") || "[]"),
+      notebook: localStorage.getItem("grapeful_notebook") || ""
+    };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "grapeful-account-backup.json";
+    a.click();
+  });
+  const accFile = document.getElementById("accFile");
+  document.getElementById("accImportBtn").addEventListener("click", () => accFile.click());
+  accFile.addEventListener("change", (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(reader.result);
+        if (data.user) localStorage.setItem("grapeful_user", data.user);
+        if (data.engine) localStorage.setItem("berry_engine", data.engine);
+        if (Array.isArray(data.tiles)) localStorage.setItem("berry_tiles", JSON.stringify(data.tiles));
+        if (typeof data.notebook === "string") localStorage.setItem("grapeful_notebook", data.notebook);
+        location.reload();
+      } catch { alert("Invalid Grapeful backup file."); }
+    };
+    reader.readAsText(f);
+  });
+  refreshAccount();
+}
