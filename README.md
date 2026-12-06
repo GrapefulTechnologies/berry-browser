@@ -2,13 +2,15 @@
 **By Grapeful Technologies**
 
 ## What is New in v5.1
-- **4 Free Start Page Themes:** Switch between `Berry`, `Neon`, `Ocean`, and `AMOLED` anytime with zero account requirements.
+- **Grapeful Cloud ID Accounts:** Sign up and sign in with email verification to sync your notes and shortcuts across devices.
+- **Live Grapeful Messages:** Send and receive messages directly with other Grapeful Account members.
 - **The Grapeful Notebook:** Built-in 3-tab auto-saving scratchpad (`General`, `Ideas`, `Links`) free for everyone.
-- **Optional Grapeful ID Accounts:** Create an optional email/password profile for a personalized greeting and AES-GCM encrypted `.grapeful` backups.
+- **BerryOS 0.2 Built In:** Launch the web desktop right inside Berry Browser.
 
-## Supported Systems
-- **Linux:** Linux Mint, Ubuntu, Debian (automatically installs Chromium)
-- **Windows:** Windows 10 & Windows 11
+## Supported Platforms
+- **Linux:** Linux Mint, Ubuntu, Debian (`berry-browser_5.1_all.deb`)
+- **Windows:** Windows 10 & Windows 11 (`berry-browser-5.1-windows.zip`)
+- **Android:** Phones & Tablets (`BerryBrowser-5.1.apk`)
 
 ## Install on Linux (Mint / Ubuntu / Debian)
 1. Download `berry-browser_5.1_all.deb` from the [Releases page](https://github.com/GrapefulTechnologies/berry-browser/releases).
@@ -21,6 +23,6 @@ sudo apt update && sudo apt install ./berry-browser_5.1_all.deb
 1. Download `berry-browser-5.1-windows.zip` from the [Releases page](https://github.com/GrapefulTechnologies/berry-browser/releases) and extract it.
 2. Double-click **`Install Berry Browser.bat`** to create your **Berry Browser** Desktop shortcut.
 
-## Install on Android (Phones & Tablets)
-1. Download `BerryBrowser-5.1.apk` from the Releases page.
-2. Tap the downloaded file and allow **Install unknown apps** if prompted.
+## Install on Android (via `.apk` file)
+1. Download `BerryBrowser-5.1.apk` from the [Releases page](https://github.com/GrapefulTechnologies/berry-browser/releases).
+2. Open the downloaded `.apk` file on your Android device and allow **Install unknown apps** if prompted.
