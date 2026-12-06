@@ -3,7 +3,7 @@
 
 ## What is New in v5.1
 - **Grapeful Cloud ID Accounts:** Sign up and sign in with email verification to sync your notes and shortcuts across devices.
-- **Live Grapeful Messages:** Send and receive messages directly with other Grapeful Account members.
+- **Live Grapeful Messages:** Send and receive real messages directly with other Grapeful Account members.
 - **The Grapeful Notebook:** Built-in 3-tab auto-saving scratchpad (`General`, `Ideas`, `Links`) free for everyone.
 - **BerryOS 0.2 Built In:** Launch the web desktop right inside Berry Browser.
 
