@@ -1,3 +1,9 @@
+const ENGINES = {
+  ddg: "https://duckduckgo.com" + "?q=",
+  brave: "https://brave.com" + "?q=",
+  startpage: "https://startpage.com" + "?query=",
+  google: "https://google.com" + "?q="
+};
 const DEFAULTS = [
   { name: "Google", url: "https://google.com" },
   { name: "YouTube", url: "https://youtube.com" },
@@ -17,7 +23,7 @@ function runSearch() {
   if (q.includes(".") && !q.includes(" ")) {
     window.location.href = q.startsWith("http") ? q : "https://" + q;
   } else {
-    window.location.href = eng.value + encodeURIComponent(q);
+    window.location.href = (ENGINES[eng.value] || ENGINES.ddg) + encodeURIComponent(q);
   }
 }
 
