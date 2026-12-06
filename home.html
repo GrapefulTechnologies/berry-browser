@@ -9,6 +9,8 @@
     body.theme-neon { --bg-top:#4c1d95; --bg-bot:#050816; --accent:#ec4899; --accent-hi:#f472b6; }
     body.theme-ocean { --bg-top:#0c4a6e; --bg-bot:#060d18; --accent:#0284c7; --accent-hi:#38bdf8; }
     body.theme-amoled { --bg-top:#111118; --bg-bot:#000000; --accent:#7e22ce; --accent-hi:#c084fc; }
+    body.theme-sunset { --bg-top:#7c2d12; --bg-bot:#0c0a09; --accent:#ea580c; --accent-hi:#fb923c; }
+    body.theme-mint { --bg-top:#064e3b; --bg-bot:#040d0a; --accent:#059669; --accent-hi:#34d399; }
     body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:radial-gradient(circle at top,var(--bg-top),var(--bg-bot) 72%); color:#f8fafc; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; }
     .clock { font-size:14px; color:var(--accent-hi); font-weight:600; margin-bottom:6px; min-height:20px; }
     .brand { font-size:48px; font-weight:800; letter-spacing:-1px; margin-bottom:4px; background:linear-gradient(90deg,#f0abfc,var(--accent-hi),#38bdf8); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
@@ -69,7 +71,7 @@
     <input id="accFileInput" type="file" accept=".grapeful,.json" style="display:none;">
   </div>
   <div class="clock" id="clock"></div>
-  <div class="theme-pills" id="themePills" style="margin-bottom:10px;width:min(300px,80vw);"><button data-theme="default" type="button">Berry</button><button data-theme="neon" type="button">Neon</button><button data-theme="ocean" type="button">Ocean</button><button data-theme="amoled" type="button">AMOLED</button></div><div class="brand">Berry Browser</div>
+  <div class="theme-pills" id="themePills" style="margin-bottom:10px;width:min(420px,90vw);"><button data-theme="default" type="button">Berry</button><button data-theme="neon" type="button">Neon</button><button data-theme="ocean" type="button">Ocean</button><button data-theme="amoled" type="button">AMOLED</button><button data-theme="sunset" type="button">Sunset</button><button data-theme="mint" type="button">Mint</button></div><div class="brand">Berry Browser</div>
   <div class="sub" id="subGreeting">Grapeful Technologies • Fast, Private & Yours</div>
   <form class="search-wrap" id="sform">
     <select id="engine"><option value="ddg">DuckDuckGo</option><option value="brave">Brave</option><option value="startpage">Startpage</option><option value="google">Google</option></select>
