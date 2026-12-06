@@ -20,3 +20,7 @@ sudo apt update && sudo apt install ./berry-browser_5.1_all.deb
 ## Install on Windows (10 / 11)
 1. Download `berry-browser-5.1-windows.zip` from the [Releases page](https://github.com/GrapefulTechnologies/berry-browser/releases) and extract it.
 2. Double-click **`Install Berry Browser.bat`** to create your **Berry Browser** Desktop shortcut.
+
+## Install on Android (Phones & Tablets)
+1. Download `BerryBrowser-5.1.apk` from the Releases page.
+2. Tap the downloaded file and allow **Install unknown apps** if prompted.
