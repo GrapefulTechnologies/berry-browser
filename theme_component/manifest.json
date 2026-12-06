@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Berry Purple Theme",
+  "version": "1.0",
+  "theme": {
+    "colors": {
+      "frame": [30, 16, 53],
+      "frame_inactive": [20, 12, 36],
+      "toolbar": [46, 16, 101],
+      "tab_text": [248, 250, 252],
+      "tab_background_text": [203, 213, 225],
+      "bookmark_text": [233, 213, 255],
+      "ntp_background": [9, 13, 22],
+      "ntp_text": [248, 250, 252]
+    }
+  }
+}
