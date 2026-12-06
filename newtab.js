@@ -4,13 +4,8 @@ const ENGINES = {
   startpage: "https://startpage.com" + "?query=",
   google: "https://google.com" + "?q="
 };
-const DEFAULTS = [
-  { name: "Google", url: "https://google.com" },
-  { name: "YouTube", url: "https://youtube.com" },
-  { name: "Proton", url: "https://proton.me" },
-  { name: "Discord", url: "https://discord.com" },
-  { name: "Extensions", url: "https://google.com" }
-];
+const DEFAULTS = [];
+if (!localStorage.getItem("berry_cleared_defaults_v1")) { localStorage.removeItem("berry_tiles"); localStorage.setItem("berry_cleared_defaults_v1", "1"); }
 
 const eng = document.getElementById("engine");
 const savedEng = localStorage.getItem("berry_engine");
