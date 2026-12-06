@@ -5,7 +5,9 @@
 - **Grapeful Cloud ID Accounts:** Sign up and sign in with email verification to sync your notes and shortcuts across devices.
 - **Live Grapeful Messages:** Send and receive real messages directly with other Grapeful Account members.
 - **The Grapeful Notebook:** Built-in 3-tab auto-saving scratchpad (`General`, `Ideas`, `Links`) free for everyone.
-- **BerryOS 0.2 Built In:** Launch the web desktop right inside Berry Browser.
+- **BerryOS 0.2 Built In** *(only works inside Berry Browser)*:
+  - **Linux:** Open `http://localhost:48920/berryos.html`
+  - **Windows:** Open `file:///C:/Users/<YourUsername>/AppData/Local/BerryBrowser/App/berryos.html` (or click the **BerryOS** shortcut on your Berry Browser start page)
 
 ## Supported Platforms
 - **Linux:** Linux Mint, Ubuntu, Debian (`berry-browser_5.1_all.deb`)
