@@ -1,8 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Berry Browser New Tab",
-  "version": "1.2",
-  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0Z3VS5JJcds3xfn/ygWyF8PbnGy0AHB7Mhg+4+321",
+  "version": "1.3",
   "chrome_url_overrides": {
     "newtab": "newtab.html"
   }

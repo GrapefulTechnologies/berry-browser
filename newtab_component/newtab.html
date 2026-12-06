@@ -1,27 +1,31 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><title>Berry Browser — Grapeful Technologies</title>
-<style>
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, -apple-system, sans-serif; background: radial-gradient(circle at top, #3b0764, #090d16 70%); color:#f8fafc; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; }
-  .clock { font-size:14px; color:#c084fc; font-weight:600; letter-spacing:0.5px; margin-bottom:6px; }
-  .brand { font-size:48px; font-weight:800; letter-spacing:-1px; margin-bottom:4px; background: linear-gradient(90deg, #f0abfc, #a855f7, #38bdf8); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-  .sub { color:#94a3b8; margin-bottom:24px; font-size:14px; }
-  .search-wrap { width:min(660px, 94vw); display:flex; gap:8px; background:#1e293b; border:1px solid #475569; border-radius:999px; padding:6px 8px 6px 14px; }
-  .search-wrap:focus-within { border-color:#c084fc; box-shadow:0 0 0 3px rgba(192,132,252,0.25); }
-  select { background:transparent; color:#e9d5ff; border:none; font-weight:600; font-size:13px; outline:none; cursor:pointer; padding-right:6px; border-right:1px solid #334155; }
-  select option { background:#1e293b; color:#fff; }
-  input { flex:1; background:transparent; border:none; color:#fff; font-size:15px; outline:none; padding:8px; }
-  button.go { padding:10px 22px; border-radius:999px; border:none; background:#9333ea; color:#fff; font-weight:600; font-size:14px; cursor:pointer; }
-  button.go:hover { background:#a855f7; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(115px, 1fr)); gap:14px; width:min(700px, 94vw); margin-top:30px; }
-  .tile { position:relative; background:rgba(30,41,59,0.75); border:1px solid rgba(148,163,184,0.18); border-radius:14px; padding:14px 10px; text-align:center; color:#e2e8f0; text-decoration:none; transition:0.15s; cursor:pointer; }
-  .tile:hover { transform:translateY(-2px); border-color:#c084fc; background:rgba(51,65,85,0.9); }
-  .dot { width:38px; height:38px; border-radius:50%; background:#7e22ce; display:flex; align-items:center; justify-content:center; margin:0 auto 8px; font-weight:700; color:#fff; }
-  .tile span { font-size:13px; display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .del { position:absolute; top:5px; right:7px; font-size:11px; color:#94a3b8; display:none; padding:2px 5px; border-radius:6px; }
-  .tile:hover .del { display:block; }
-  .del:hover { background:#ef4444; color:#fff; }
-</style></head>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Berry Browser — Grapeful Technologies</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, sans-serif; background: radial-gradient(circle at top, #3b0764, #090d16 70%); color:#f8fafc; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; }
+    .clock { font-size:14px; color:#c084fc; font-weight:600; letter-spacing:0.5px; margin-bottom:6px; min-height:20px; }
+    .brand { font-size:48px; font-weight:800; letter-spacing:-1px; margin-bottom:4px; background: linear-gradient(90deg, #f0abfc, #a855f7, #38bdf8); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .sub { color:#94a3b8; margin-bottom:24px; font-size:14px; }
+    .search-wrap { width:min(660px, 94vw); display:flex; gap:8px; background:#1e293b; border:1px solid #475569; border-radius:999px; padding:6px 8px 6px 14px; }
+    .search-wrap:focus-within { border-color:#c084fc; box-shadow:0 0 0 3px rgba(192,132,252,0.25); }
+    select { background:transparent; color:#e9d5ff; border:none; font-weight:600; font-size:13px; outline:none; cursor:pointer; padding-right:6px; border-right:1px solid #334155; }
+    select option { background:#1e293b; color:#fff; }
+    input { flex:1; background:transparent; border:none; color:#fff; font-size:15px; outline:none; padding:8px; }
+    button.go { padding:10px 22px; border-radius:999px; border:none; background:#9333ea; color:#fff; font-weight:600; font-size:14px; cursor:pointer; }
+    button.go:hover { background:#a855f7; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(115px, 1fr)); gap:14px; width:min(700px, 94vw); margin-top:30px; }
+    .tile { position:relative; background:rgba(30,41,59,0.75); border:1px solid rgba(148,163,184,0.18); border-radius:14px; padding:14px 10px; text-align:center; color:#e2e8f0; text-decoration:none; transition:0.15s; cursor:pointer; }
+    .tile:hover { transform:translateY(-2px); border-color:#c084fc; background:rgba(51,65,85,0.9); }
+    .dot { width:38px; height:38px; border-radius:50%; background:#7e22ce; display:flex; align-items:center; justify-content:center; margin:0 auto 8px; font-weight:700; color:#fff; }
+    .tile span { font-size:13px; display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .del { position:absolute; top:5px; right:7px; font-size:11px; color:#94a3b8; display:none; padding:2px 5px; border-radius:6px; }
+    .tile:hover .del { display:block; }
+    .del:hover { background:#ef4444; color:#fff; }
+  </style>
+</head>
 <body>
   <div class="clock" id="clock"></div>
   <div class="brand">Berry Browser</div>
@@ -31,11 +35,12 @@
       <option value="https://duckduckgo.com">DuckDuckGo</option>
       <option value="https://brave.com">Brave</option>
       <option value="https://startpage.com">Startpage</option>
-      <option value="https://chromewebstore.google.com">Google</option>
+      <option value="https://google.com">Google</option>
     </select>
     <input id="q" type="text" placeholder="Search the web or enter a URL..." autofocus>
-    <button class="go" type="submit">Go</button>
+    <button class="go" id="gobtn" type="submit">Go</button>
   </form>
   <div class="grid" id="grid"></div>
-<script src="newtab.js"></script>
-</body></html>
+  <script src="newtab.js"></script>
+</body>
+</html>
