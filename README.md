@@ -13,16 +13,14 @@
 - **Android:** Phones & Tablets (`BerryBrowser-5.1.apk`)
 
 ## Install on Linux (Mint / Ubuntu / Debian)
-1. Download `berry-browser_5.1_all.deb` from the [Releases page](https://github.com/GrapefulTechnologies/berry-browser/releases).
+1. Download `berry-browser_5.1_all.deb` from the **Releases** section on the right.
 2. Open Terminal in your Downloads folder and run:
-```bash
-sudo apt update && sudo apt install ./berry-browser_5.1_all.deb
-```
+   `sudo apt update && sudo apt install ./berry-browser_5.1_all.deb`
 
 ## Install on Windows (10 / 11)
-1. Download `berry-browser-5.1-windows.zip` from the [Releases page](https://github.com/GrapefulTechnologies/berry-browser/releases) and extract it.
+1. Download `berry-browser-5.1-windows.zip` from the **Releases** section on the right and extract it.
 2. Double-click **`Install Berry Browser.bat`** to create your **Berry Browser** Desktop shortcut.
 
 ## Install on Android (via `.apk` file)
-1. Download `BerryBrowser-5.1.apk` from the [Releases page](https://github.com/GrapefulTechnologies/berry-browser/releases).
+1. Download `BerryBrowser-5.1.apk` from the **Releases** section on the right.
 2. Open the downloaded `.apk` file on your Android device and allow **Install unknown apps** if prompted.
