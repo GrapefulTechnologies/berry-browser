@@ -46,7 +46,7 @@
     { name: "Extensions", url: "https://chromewebstore.google.com" }
   ];
   const eng = document.getElementById("engine");
-  eng.value = localStorage.getItem("berry_engine") || DEFAULTS[0] && "https://duckduckgo.com";
+  eng.value = localStorage.getItem("berry_engine") || "https://duckduckgo.com";
   eng.addEventListener("change", () => localStorage.setItem("berry_engine", eng.value));
 
   document.getElementById("sform").addEventListener("submit", e => {
