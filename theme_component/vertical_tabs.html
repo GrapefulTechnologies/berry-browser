@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #090d16; color: #f8fafc; padding: 10px; display: flex; flex-direction: column; height: 100vh; }
+    .hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .hdr h3 { margin: 0; font-size: 14px; color: #c084fc; }
+    .new-btn { background: #7e22ce; color: #fff; border: none; border-radius: 8px; padding: 6px 10px; font-weight: 700; font-size: 12px; cursor: pointer; }
+    .new-btn:hover { background: #9333ea; }
+    #tabs { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+    .tab { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; background: #1e293b; cursor: pointer; border: 1px solid transparent; transition: 0.12s; }
+    .tab:hover { background: #283548; }
+    .tab.active { background: #3b0764; border-color: #a855f7; }
+    .tab img { width: 16px; height: 16px; border-radius: 4px; flex-shrink: 0; }
+    .tab span { flex: 1; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .close { background: none; border: none; color: #94a3b8; font-weight: 700; cursor: pointer; border-radius: 5px; padding: 2px 6px; }
+    .close:hover { background: #ef4444; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h3>🫐 Vertical Tabs</h3>
+    <button class="new-btn" id="newTab">+ New Tab</button>
+  </div>
+  <div id="tabs"></div>
+  <script src="vertical_tabs.js"></script>
+</body>
+</html>

@@ -1,16 +1,20 @@
 {
   "manifest_version": 3,
-  "name": "Berry Purple Theme",
-  "version": "1.0",
+  "name": "Berry Browser Theme & Vertical Tabs",
+  "version": "5.2",
+  "permissions": ["tabs", "sidePanel"],
+  "side_panel": { "default_path": "vertical_tabs.html" },
+  "action": { "default_title": "Toggle Vertical Tabs" },
+  "background": { "service_worker": "bg.js" },
   "theme": {
     "colors": {
-      "frame": [30, 16, 53],
-      "frame_inactive": [20, 12, 36],
-      "toolbar": [46, 16, 101],
-      "tab_text": [248, 250, 252],
-      "tab_background_text": [203, 213, 225],
-      "bookmark_text": [233, 213, 255],
-      "ntp_background": [9, 13, 22],
+      "frame":,
+      "frame_inactive":,
+      "toolbar":,
+      "tab_text":,
+      "tab_background_text":,
+      "bookmark_text":,
+      "ntp_background":,
       "ntp_text": [248, 250, 252]
     }
   }
