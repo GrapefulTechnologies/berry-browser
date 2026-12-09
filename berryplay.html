@@ -41,7 +41,31 @@ function chk(){let u=acc();gate.style.display=u?"none":"block";hub.style.display
 async function si(){let u=gu.value.trim(),p=gp.value.trim();if(!u||!p)return gm.textContent="Enter ID & PIN!";if(window.U&&window.K){try{let r=await fetch(U+"/rest/v1/grapeful_profiles?username=eq."+encodeURIComponent(u),{headers:{apikey:K,Authorization:"Bearer "+K}});let d=await r.json();if(d.length&&d[0].password&&d[0].password!==p)return gm.textContent="Wrong PIN!";if(!d.length)await fetch(U+"/rest/v1/grapeful_profiles",{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({username:u,password:p})})}catch(e){}}localStorage.setItem("grapeful_account",JSON.stringify({username:u}));chk()}
 function so(){["grapeful_account","grapeful_user","grapeful_id"].forEach(k=>localStorage.removeItem(k));chk()}
 function draw(){let s=q.value.toLowerCase();grid.innerHTML=G.filter(x=>x.n.toLowerCase().includes(s)&&(pf=="ALL"||x.p.includes(pf))).map(x=>`<div class="card"><div><b>${x.n}</b><div style="font-size:11px;color:#94a3b8;margin:3px 0 8px">${x.g}</div><div>${x.p.map(t=>`<span class="tag">${t}</span>`).join("")}</div></div><button style="margin-top:10px" onclick='pick(${JSON.stringify(x.n)},${JSON.stringify(x.p)})'>▶ Play</button></div>`).join("")}
-function pick(n,ps){mt.textContent=n;let e=encodeURIComponent(n),L={"Xbox Cloud":["https://xbox.com"+e,"#15803d","🟢"],"GeForce NOW":["https://geforcenow.com","#1d4ed8","⚡"],"Amazon Luna":["https://amazon.com"+e,"#6d28d9","🌙"]};ml.innerHTML=ps.map(p=>`<a class="pbtn" style="background:${L[p][1]}" target="_blank" href="${L[p][0]}">${L[p][2]} ${p}</a>`).join("");modal.style.display="flex"}
+function pick(n,ps){
+  mt.textContent=n;
+  let k=n.toLowerCase(), e=encodeURIComponent(n);
+  const M={
+    "fortnite":{"Xbox Cloud":"https://www.xbox.com/play/games/fortnite/BT5P2X999VH2","GeForce NOW":"https://play.geforcenow.com/games/fortnite","Amazon Luna":"https://luna.amazon.com/game/fortnite"},
+    "roblox":{"GeForce NOW":"https://play.geforcenow.com"},
+    "rocket league":{"GeForce NOW":"https://play.geforcenow.com/games/rocket-league","Amazon Luna":"https://luna.amazon.com/game/rocket-league"},
+    "halo infinite":{"Xbox Cloud":"https://www.xbox.com/play/games/halo-infinite/9PP5G1F0C2B6","GeForce NOW":"https://play.geforcenow.com"},
+    "forza horizon 5":{"Xbox Cloud":"https://www.xbox.com/play/games/forza-horizon-5/9NKX70BBCDRN","GeForce NOW":"https://play.geforcenow.com"},
+    "fall guys":{"Xbox Cloud":"https://www.xbox.com/play/games/fall-guys/9PMXH5249DG5","GeForce NOW":"https://play.geforcenow.com","Amazon Luna":"https://luna.amazon.com/game/fall-guys"},
+    "apex legends":{"GeForce NOW":"https://play.geforcenow.com/games/apex-legends"},
+    "genshin impact":{"Xbox Cloud":"https://www.xbox.com/play/games/genshin-impact/9N7TFFRRZCC9","GeForce NOW":"https://play.geforcenow.com/games/genshin-impact"},
+    "minecraft dungeons":{"Xbox Cloud":"https://www.xbox.com/play/games/minecraft-dungeons/9N8NJ74FZTG9"},
+    "starfield":{"Xbox Cloud":"https://www.xbox.com/play/games/starfield/9NCJSXWZTP88","GeForce NOW":"https://play.geforcenow.com"},
+    "overwatch 2":{"Xbox Cloud":"https://www.xbox.com/play/games/overwatch-2/9P2N57MC619K","GeForce NOW":"https://play.geforcenow.com"},
+    "ea sports fc 25":{"Xbox Cloud":"https://www.xbox.com/play/search?q=EA%20Sports%20FC","Amazon Luna":"https://luna.amazon.com/search?q=EA%20Sports%20FC"}
+  };
+  let def={"Xbox Cloud":"https://www.xbox.com/play/search?q="+e,"GeForce NOW":"https://play.geforcenow.com","Amazon Luna":"https://luna.amazon.com/search?q="+e};
+  let st={"Xbox Cloud":["#15803d","🟢"],"GeForce NOW":["#1d4ed8","⚡"],"Amazon Luna":["#6d28d9","🌙"]};
+  ml.innerHTML=ps.map(pl=>{
+    let url=(M[k]&&M[k][pl])||def[pl];
+    return `<a class="pbtn" style="background:${st[pl][0]}" target="_blank" href="${url}">${st[pl][1]} Play on ${pl}</a>`;
+  }).join("");
+  modal.style.display="flex";
+}
 let tm,ctx=cv.getContext("2d");
 function grape(){clearInterval(tm);let px=200,sc=0,hi=+localStorage.getItem("bp_hi")||0,it=[{x:220,y:0,b:0}];window.onkeydown=e=>{if(e.key=="ArrowLeft")px=Math.max(0,px-30);if(e.key=="ArrowRight")px=Math.min(400,px+30)};tm=setInterval(()=>{ctx.fillStyle="#020617";ctx.fillRect(0,0,480,300);ctx.fillStyle="#a855f7";ctx.fillRect(px,270,80,15);if(Math.random()<.05)it.push({x:Math.random()*450,y:0,b:Math.random()<.25});it.forEach((o,i)=>{o.y+=4;ctx.font="20px sans-serif";ctx.fillText(o.b?"💣":"🍇",o.x,o.y);if(o.y>260&&o.y<290&&o.x>px-10&&o.x<px+80){if(o.b){clearInterval(tm);hud.textContent="💥 Final: "+sc+" | Best: "+hi}else{sc+=10;if(sc>hi){hi=sc;localStorage.setItem("bp_hi",hi)}it.splice(i,1);hud.textContent="🍇 Score: "+sc+" | Best: "+hi}}});it=it.filter(o=>o.y<310)},30);hud.textContent="🍇 Arrows to move! Best: "+hi}
 function snake(){clearInterval(tm);let s=[{x:10,y:7}],dx=1,dy=0,f={x:15,y:7},sc=0;window.onkeydown=e=>{if(e.key=="ArrowUp"&&!dy){dx=0;dy=-1}if(e.key=="ArrowDown"&&!dy){dx=0;dy=1}if(e.key=="ArrowLeft"&&!dx){dx=-1;dy=0}if(e.key=="ArrowRight"&&!dx){dx=1;dy=0}};tm=setInterval(()=>{let h={x:s[0].x+dx,y:s[0].y+dy};if(h.x<0||h.x>23||h.y<0||h.y>14||s.some(p=>p.x==h.x&&p.y==h.y)){clearInterval(tm);hud.textContent="🐍 Score: "+sc;return}s.unshift(h);if(h.x==f.x&&h.y==f.y){sc+=10;f={x:Math.floor(Math.random()*24),y:Math.floor(Math.random()*15)};hud.textContent="🐍 Score: "+sc}else s.pop();ctx.fillStyle="#020617";ctx.fillRect(0,0,480,300);ctx.fillStyle="#4ade80";ctx.fillRect(f.x*20,f.y*20,18,18);ctx.fillStyle="#a855f7";s.forEach(p=>ctx.fillRect(p.x*20,p.y*20,18,18))},110);hud.textContent="🐍 Arrows to move!"}
